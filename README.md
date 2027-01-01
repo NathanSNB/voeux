@@ -99,11 +99,12 @@ Fichiers WAV d'origine convertis en MP3.
 npm run build
 ```
 
-Le build est prévu pour un site de projet GitHub Pages à l'adresse `https://nathansnb.github.io/voeux/` :
+Le build est prévu pour le domaine personnalisé `https://voeux.mathysie.eu` (site servi à la racine) :
 
-- `vite.config.ts` utilise le chemin de base `/voeux/` en production (et `/` en développement) ;
-- le build copie `dist/index.html` en `dist/404.html` pour que les liens directs comme `/voeux/<uuid>` fonctionnent ;
-- `public/.nojekyll` évite le traitement Jekyll.
+- `vite.config.ts` utilise le chemin de base `/` ;
+- le build copie `dist/index.html` en `dist/404.html` pour que les liens directs comme `/<uuid>` fonctionnent ;
+- `public/.nojekyll` évite le traitement Jekyll ;
+- `public/CNAME` contient `voeux.mathysie.eu`.
 
 Le code source est sur la branche `main` du dépôt `NathanSNB/voeux`, et le dossier `dist/` est publié sur la branche `gh-pages` (c'est elle que GitHub Pages utilise).
 Pour republier après une modification :
@@ -113,7 +114,7 @@ npm run build
 # pousser le contenu de dist/ sur la branche gh-pages
 ```
 
-`siteUrl` dans `voeux.config.json` vaut déjà `https://nathansnb.github.io/voeux`.
+`siteUrl` dans `voeux.config.json` vaut déjà `https://voeux.mathysie.eu`.
 
 ## Technologies
 
