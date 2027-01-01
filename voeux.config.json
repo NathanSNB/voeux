@@ -1,0 +1,17 @@
+{
+  "from": "Nathan",
+  "siteTitle": "Mes vœux",
+  "siteUrl": "https://nathansnb.github.io/voeux",
+  "requireSignature": true,
+  "contractTitle": "Contrat d'amitié",
+  "contractText": "Je soussigné(e) renouvelle officiellement notre amitié pour une année de plus. Elle reste valable jusqu'à nouvel ordre, sans date d'expiration.",
+  "signatureLabel": "Signer et renouveler le contrat d'amitié",
+  "signedLabel": "Contrat renouvelé",
+  "audio": {
+    "sfx": true,
+    "music": true,
+    "track": "gymnopedie",
+    "musicVolume": 0.22,
+    "sfxVolume": 0.85
+  }
+}
