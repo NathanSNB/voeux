@@ -22,6 +22,7 @@ Cela crée `letters/<uuid>.md` avec un modèle, et affiche le lien à envoyer.
 Options : `--no-sign` (pas de contrat à signer pour cette lettre), `--slug demo` (identifiant lisible au lieu d'un UUID).
 
 Chaque lettre est un fichier markdown dans `letters/`. L'identifiant du lien est le nom du fichier sans `.md`.
+Les lettres réelles utilisent un UUID comme nom de fichier (pas le prénom).
 Exemple : `letters/3f2b....md` → `https://ton-site/3f2b...`.
 
 En-tête optionnel en haut du fichier (frontmatter) :
@@ -59,9 +60,6 @@ Compteur de jours : écris `{{days:2024-06-10}}` dans une lettre, il est remplac
 | `signatureLabel` | Texte du bouton de signature |
 | `signedLabel` | Texte du tampon une fois signé |
 | `audio.sfx` | `true` : effets sonores pendant l'ouverture |
-| `audio.music` | `true` : musique de fond (démarre au premier clic du visiteur) |
-| `audio.track` | Musique de fond : `gymnopedie`, `clair-de-lune`, `traumerei` ou `canon` |
-| `audio.musicVolume` | Volume de la musique, de 0 à 1 (0.22 par défaut) |
 | `audio.sfxVolume` | Volume des effets sonores, de 0 à 1 |
 
 ## Fonctionnement
@@ -75,11 +73,11 @@ Compteur de jours : écris `{{days:2024-06-10}}` dans une lettre, il est remplac
 L'ouverture et la signature sont mémorisées dans le navigateur du destinataire (`localStorage`) : il retombe directement sur la lettre à sa prochaine visite.
 La signature est donc stockée sur l'appareil du destinataire, pas sur un serveur.
 
-## Effets sonores et musique
+## Effets sonores
 
-Tout est activable ou coupable dans `voeux.config.json` (`audio`).
-Un bouton 🎵 / 🔇 en haut à droite permet aussi au visiteur de couper le son (son choix est mémorisé).
-La musique démarre au premier clic du visiteur (règle des navigateurs), en fondu doux, et tourne en boucle.
+Les effets sonores sont activables ou coupables dans `voeux.config.json` (`audio`).
+Un bouton 🔊 / 🔇 en haut à droite permet aussi au visiteur de couper les sons (son choix est mémorisé).
+Il n'y a pas de musique de fond.
 
 ### Effets sonores (dans `public/sfx/`)
 
@@ -95,19 +93,6 @@ La musique démarre au premier clic du visiteur (règle des navigateurs), en fon
 Source : https://github.com/wyzowl/sfx-kit (licence CC0 1.0, aucune attribution requise).
 Fichiers WAV d'origine convertis en MP3.
 
-### Musiques de fond proposées (dans `public/music/`)
-
-| Clé `audio.track` | Morceau | Ambiance | Auteur / licence |
-| --- | --- | --- | --- |
-| `gymnopedie` (défaut) | Erik Satie — Gymnopédie n°1 | Lent, tendre, mélancolique : le grand classique des vœux | Robin Alciatore, Musopen — domaine public |
-| `clair-de-lune` | Claude Debussy — Clair de lune | Rêveur et lumineux, très connu | Laurens Goedhart — CC BY 3.0 |
-| `traumerei` | Robert Schumann — Rêverie (Träumerei) | Nostalgique, chaleureux, comme un souvenir d'enfance | Musopen — domaine public |
-| `canon` | Johann Pachelbel — Canon en ré majeur | Joyeux et émouvant, idéal pour les fêtes | Kevin MacLeod (incompetech.com) — CC BY 4.0 |
-
-Enregistrements récupérés sur Wikimedia Commons, convertis en MP3 96 kbps.
-Les licences CC BY demandent de citer l'auteur : pour un site privé, ajoute la mention dans le pied de page ou garde-la ici.
-Pour changer de musique, modifie `audio.track` dans `voeux.config.json`.
-
 ## Mise en ligne (GitHub Pages)
 
 ```bash
@@ -117,7 +102,7 @@ npm run build
 Le build est prévu pour un site de projet GitHub Pages à l'adresse `https://nathansnb.github.io/voeux/` :
 
 - `vite.config.ts` utilise le chemin de base `/voeux/` en production (et `/` en développement) ;
-- le build copie `dist/index.html` en `dist/404.html` pour que les liens directs comme `/voeux/anais` fonctionnent ;
+- le build copie `dist/index.html` en `dist/404.html` pour que les liens directs comme `/voeux/<uuid>` fonctionnent ;
 - `public/.nojekyll` évite le traitement Jekyll.
 
 Le code source est sur la branche `main` du dépôt `NathanSNB/voeux`, et le dossier `dist/` est publié sur la branche `gh-pages` (c'est elle que GitHub Pages utilise).

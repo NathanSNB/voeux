@@ -9,9 +9,6 @@
   "signedLabel": "Contrat renouvelé",
   "audio": {
     "sfx": true,
-    "music": true,
-    "track": "gymnopedie",
-    "musicVolume": 0.22,
     "sfxVolume": 0.85
   }
 }
